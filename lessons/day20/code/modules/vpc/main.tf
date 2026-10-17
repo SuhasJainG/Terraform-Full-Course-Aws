@@ -8,6 +8,7 @@ resource "aws_vpc" "main" {
 
   tags = merge(
     var.tags,
+    
     {
       Name = "${var.name_prefix}-vpc"
     }
