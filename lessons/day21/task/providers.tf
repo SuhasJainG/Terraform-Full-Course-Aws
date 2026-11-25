@@ -1,5 +1,3 @@
-# Provider Configuration
-# Using AWS Provider 5.x (Compatible with EKS module 20.x)
 
 terraform {
   required_version = ">= 1.3"
@@ -18,7 +16,7 @@ provider "aws" {
   default_tags {
     tags = {
       ManagedBy = "Terraform"
-      Project   = "Day20-EKS-Cluster"
+      Project   = "Day21-EKS-Cluster"
     }
   }
 }
