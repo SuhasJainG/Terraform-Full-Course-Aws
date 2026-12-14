@@ -7,15 +7,7 @@ on:
       - test
       - dev
     paths:
-      - 'lessons/day27/code/**'
-
-  pull_request:
-    branches:
-      - main
-      - test
-      - dev
-    paths:
-      - 'lessons/day27/code/**'
+      - 'lessons/day27/task/**'
 
 env:
   TF_LOG: INFO
@@ -37,7 +29,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: ./lessons/day27/code/
+        working-directory: ./lessons/day27/task/
 
     steps:
       - name: Checkout
@@ -88,16 +80,10 @@ jobs:
       - name: Set Environment Variables
         id: env-vars
         run: |
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            BRANCH_NAME="${{ github.base_ref }}"
-          else
-            BRANCH_NAME="${{ github.ref_name }}"
-          fi
-
           if [[ "$BRANCH_NAME" == "main" ]]; then
             echo "WORKSPACE_NAME=prod" >> $GITHUB_ENV
             echo "tf_workspace=prod" >> $GITHUB_OUTPUT
-            echo "TF_VAR_FILE=prod.tfvars" >> $GITHUB_ENV
+            echo "TF_VAR_FILE=nonprod.tfvars" >> $GITHUB_ENV
           elif [[ "$BRANCH_NAME" == "test" ]]; then
             echo "WORKSPACE_NAME=test" >> $GITHUB_ENV
             echo "tf_workspace=test" >> $GITHUB_OUTPUT
@@ -167,7 +153,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: ./lessons/day27/code/
+        working-directory: ./lessons/day27/task/
         
 
     steps:
@@ -188,7 +174,7 @@ jobs:
           BRANCH_NAME="${{ github.ref_name }}"
           if [[ "$BRANCH_NAME" == "main" ]]; then
             echo "WORKSPACE_NAME=prod" >> $GITHUB_ENV
-            echo "TF_VAR_FILE=prod.tfvars" >> $GITHUB_ENV
+            echo "TF_VAR_FILE=nonprod.tfvars" >> $GITHUB_ENV
           elif [[ "$BRANCH_NAME" == "test" ]]; then
             echo "WORKSPACE_NAME=test" >> $GITHUB_ENV
             echo "TF_VAR_FILE=test.tfvars" >> $GITHUB_ENV
@@ -205,7 +191,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: tfplan-${{ env.WORKSPACE_NAME }}
-          path: ./lessons/day27/code/
+          path: ./lessons/day27/task/
 
       - name: Terraform Apply
         run: terraform apply -auto-approve -input=false tfplan
