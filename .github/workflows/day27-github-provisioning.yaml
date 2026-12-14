@@ -81,8 +81,8 @@ jobs:
         id: env-vars
         run: |
           if [[ "$BRANCH_NAME" == "main" ]]; then
-            echo "WORKSPACE_NAME=prod" >> $GITHUB_ENV
-            echo "tf_workspace=prod" >> $GITHUB_OUTPUT
+            echo "WORKSPACE_NAME=nonprod" >> $GITHUB_ENV
+            echo "tf_workspace=nonprod" >> $GITHUB_OUTPUT
             echo "TF_VAR_FILE=nonprod.tfvars" >> $GITHUB_ENV
           elif [[ "$BRANCH_NAME" == "test" ]]; then
             echo "WORKSPACE_NAME=test" >> $GITHUB_ENV
