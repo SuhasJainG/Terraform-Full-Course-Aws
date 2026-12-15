@@ -28,6 +28,7 @@ jobs:
   terraform-plan:
     name: "Terraform Plan"
     runs-on: ubuntu-latest
+    environment: nonprod
     outputs:
       tf_workspace: ${{ steps.env-vars.outputs.tf_workspace }}
     defaults:
@@ -68,6 +69,13 @@ jobs:
           exit-code: "0"
           ignore-unfixed: true
           severity: "CRITICAL,HIGH"
+
+      - name: Verify AWS credentials are available
+        run: |
+          if [[ -z "$AWS_ACCESS_KEY_ID" || -z "$AWS_SECRET_ACCESS_KEY" ]]; then
+            echo "::error::AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY must be configured as repository secrets or secrets in the nonprod environment."
+            exit 1
+          fi
 
       - name: Terraform Init
         id: init
